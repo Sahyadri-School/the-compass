@@ -61,6 +61,16 @@ function page(is){
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${canonical}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
+<script>
+  /* Same localStorage key and before-first-paint approach as index.html
+     and submit.html, so a dark/light choice made on either of those
+     carries over here instead of silently falling back to the system
+     preference (this page has no toggle of its own to re-set it). */
+  try{
+    var t = localStorage.getItem("compass-theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  }catch(e){}
+</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Compass">
 <meta property="og:title" content="${esc(title)}">
@@ -75,8 +85,12 @@ ${image ? `<meta property="og:image" content="${esc(image)}">\n<meta name="twitt
   --serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --sans:"Source Sans 3","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
 }
+/* data-theme (set by the inline script above, from the same choice made on
+   index.html/submit.html) wins when present; otherwise fall back to the
+   system preference — same override pattern as the rest of the site. */
+:root[data-theme="dark"]{--parchment:#1C140C;--ink:#F1E4C8;--ink-soft:#C9B48C;--sepia:#D0A165;--brass:#C99A5B;--card-border:rgba(201,180,140,.3)}
 @media (prefers-color-scheme:dark){
-  :root{--parchment:#1C140C;--ink:#F1E4C8;--ink-soft:#C9B48C;--sepia:#D0A165;--brass:#C99A5B;--card-border:rgba(201,180,140,.3)}
+  :root:not([data-theme="light"]):not([data-theme="dark"]){--parchment:#1C140C;--ink:#F1E4C8;--ink-soft:#C9B48C;--sepia:#D0A165;--brass:#C99A5B;--card-border:rgba(201,180,140,.3)}
 }
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-family:var(--sans);line-height:1.65;color:var(--ink);background:var(--parchment);padding:24px}
@@ -159,9 +173,17 @@ function indexPage(issues){
 <title>All issues | The Compass</title>
 <meta name="description" content="Every issue of The Compass, the free online magazine of mathematics and science published by the Community Mathematics Centre, Schools of the KFI.">
 <link rel="canonical" href="${SITE_URL}issues/">
+<script>
+  /* Same as the per-issue pages — see the matching script there. */
+  try{
+    var t = localStorage.getItem("compass-theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  }catch(e){}
+</script>
 <style>
   body{font-family:"Source Sans 3",system-ui,sans-serif;max-width:38rem;margin:40px auto;padding:0 24px;line-height:1.7;color:#3A2513;background:#F3E7CD}
-  @media (prefers-color-scheme:dark){body{color:#F1E4C8;background:#1C140C}}
+  :root[data-theme="dark"] body{color:#F1E4C8;background:#1C140C}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]) body{color:#F1E4C8;background:#1C140C}}
   a{color:inherit}
   li{margin-bottom:.4em}
 </style>
