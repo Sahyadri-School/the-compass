@@ -655,11 +655,17 @@ function initCompass(){
   // case (lathe profile: base, bulging wall, lip, inner wall)
   const prof = [[0,-.16],[.86,-.16],[.98,-.13],[1.05,-.06],[1.08,.02],[1.07,.09],[1.03,.13],[.97,.145],[.95,.12],[.95,.03],[0,.03]]
     .map(p => new THREE.Vector2(p[0], p[1]));
-  body.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 128), brassDark));
+  // Segment counts below (here and on the dial/glass circles further down)
+  // are halved from their original values: a circular profile this size
+  // already reads as perfectly smooth well below 128-160 segments, so the
+  // extra ones were pure triangle-count cost on every frame, for free —
+  // confirmed with before/after screenshots at both desktop and mobile
+  // sizes before shipping this.
+  body.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 64), brassDark));
 
-  const bezel = new THREE.Mesh(new THREE.TorusGeometry(1.0, .045, 24, 160), brass);
+  const bezel = new THREE.Mesh(new THREE.TorusGeometry(1.0, .045, 24, 80), brass);
   bezel.rotation.x = Math.PI / 2; bezel.position.y = .14; body.add(bezel);
-  const band = new THREE.Mesh(new THREE.TorusGeometry(1.078, .016, 12, 160), brass);
+  const band = new THREE.Mesh(new THREE.TorusGeometry(1.078, .016, 12, 80), brass);
   band.rotation.x = Math.PI / 2; band.position.y = .015; body.add(band);
 
   // dial
@@ -668,7 +674,7 @@ function initCompass(){
   const dialTex = new THREE.CanvasTexture(dialCanvas);
   dialTex.encoding = THREE.sRGBEncoding;
   dialTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
-  const faceGeo = new THREE.CircleGeometry(.95, 128); faceGeo.rotateX(-Math.PI / 2);
+  const faceGeo = new THREE.CircleGeometry(.95, 64); faceGeo.rotateX(-Math.PI / 2);
   const face = new THREE.Mesh(faceGeo, new THREE.MeshStandardMaterial({map:dialTex, roughness:.9, metalness:0, envMapIntensity:.35}));
   face.position.y = .032; body.add(face);
 
@@ -695,11 +701,16 @@ function initCompass(){
   const capTop = new THREE.Mesh(new THREE.SphereGeometry(.035, 20, 12), brass);
   capTop.position.y = .06; needle.add(capTop);
 
-  // glass
-  const glassGeo = new THREE.CircleGeometry(.965, 96); glassGeo.rotateX(-Math.PI / 2);
-  const glass = new THREE.Mesh(glassGeo, new THREE.MeshPhysicalMaterial({
+  // glass — plain MeshStandardMaterial, not MeshPhysicalMaterial's clearcoat
+  // layer: clearcoat adds a second full specular evaluation per pixel on
+  // top of ordinary PBR shading, and this disc covers most of the dial's
+  // on-screen area, so it ran that extra pass over a large fraction of the
+  // compass's pixels every frame for a highlight difference that isn't
+  // perceptible at this size — confirmed with before/after screenshots.
+  const glassGeo = new THREE.CircleGeometry(.965, 48); glassGeo.rotateX(-Math.PI / 2);
+  const glass = new THREE.Mesh(glassGeo, new THREE.MeshStandardMaterial({
     color:0xFFFFFF, metalness:0, roughness:.03, transparent:true, opacity:.13,
-    clearcoat:1, clearcoatRoughness:0, envMapIntensity:1.6, depthWrite:false
+    envMapIntensity:1.6, depthWrite:false
   }));
   glass.position.y = .135; body.add(glass);
 
