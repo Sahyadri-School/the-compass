@@ -14,9 +14,12 @@ the-compass/
 │   └── ISSUE_TEMPLATE/               ← bug report & content suggestion forms
 ├── .pages.yml                     ← Pages CMS config (see "Adding a new issue")
 ├── index.html
+├── manifest.json                  ← web app manifest (name, icons, theme color) for "Add to Home Screen"
 ├── assets/
 │   ├── main.js                    ← index.html's script, loaded with `defer`
-│   └── og-image.jpg               ← social-preview image for index.html's og:image
+│   ├── og-image.jpg               ← social-preview image for index.html's og:image
+│   ├── icon-192.png, icon-512.png ← manifest.json's icons
+│   └── apple-touch-icon.png       ← iOS "Add to Home Screen" icon
 ├── submit.html                   ← "Write for us" submissions page
 ├── 404.html                      ← styled not-found page
 ├── robots.txt
@@ -202,5 +205,7 @@ The CC license is also linked in the site's footer and on the submissions page, 
 - "New" badge: on a return visit where the current issue has changed since the last one that browser saw (tracked via `localStorage`), the hero shows a small "New" badge next to the current issue. Never shown on a first-ever visit (nothing to compare against), and never twice for the same issue.
 - Issue downloads: each issue has a **Download** button. Issues hosted on another site (like Google Drive) skip the in-page progress bar, since browsers don't let a page read files from other sites' servers, and fall back to a normal browser download.
 - Dark mode: a toggle in the nav (moon/sun icon) switches the site's reading chrome — nav, sections, footer, forms — between light and dark. It defaults to the visitor's OS preference and remembers their choice via `localStorage`. The hero (compass + map) stays the same in both themes by design, like a book's cover art.
-- Print stylesheet: printing `index.html` or `submit.html` (e.g. the browser's Print dialog, or Print to PDF) drops the nav, the animated compass/map, theme/font toggles, and the JS download buttons, resets dark-theme colors to plain black-on-white, and prints real URLs after links (e.g. the contact email) since the underline alone doesn't survive onto paper.
+- Print stylesheet: printing `index.html`, `submit.html`, or any `issues/<id>.html` page (e.g. the browser's Print dialog, or Print to PDF) drops the nav, the animated compass/map, theme/font toggles, and the JS download buttons (or the "Copy citation" button, on an issue page — the citation text itself still prints), resets dark-theme colors to plain black-on-white, and prints real URLs after links (e.g. the contact email) since the underline alone doesn't survive onto paper.
 - SEO: see "Per-issue pages, sitemap, and RSS feed" above — a plain page per issue, a sitemap listing them, and an RSS feed, all generated at deploy time so search engines and feed readers see real content behind `index.html`'s single-page app.
+- Add to Home Screen: `manifest.json` (linked from `index.html` and `submit.html`) plus an `apple-touch-icon`, so bookmarking the site on a phone shows the compass mark instead of a generic icon.
+- Dyslexia-friendly font and dark/light theme both carry over to every page — `404.html` and the per-issue pages (`issues/<id>.html`) read the same `localStorage` choices as `index.html`, even though neither has a toggle of its own.

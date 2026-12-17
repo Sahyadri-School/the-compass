@@ -1,0 +1,14 @@
+{
+  "name": "The Compass — Community Mathematics Centre",
+  "short_name": "The Compass",
+  "description": "Free online magazine of mathematics and science for teachers and students, published by the Community Mathematics Centre, Schools of the Krishnamurti Foundation India (KFI).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3E7CD",
+  "theme_color": "#F3E7CD",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

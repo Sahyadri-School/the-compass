@@ -127,6 +127,19 @@ h1{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,6vw,2.8rem);lin
 .cite button:hover{background:rgba(138,90,43,.1)}
 footer{margin-top:40px;font-size:.85rem;color:var(--ink-soft)}
 footer a{text-decoration:underline}
+
+/* Print — same reasoning as index.html's print block, scaled to this much
+   simpler page: drop the "Copy citation" button (nothing to click on
+   paper — the citation text itself stays, since that's the whole point),
+   reset colors for ink economy, and expose real link destinations. */
+@media print{
+  .cite button{display:none}
+  body{background:none;color:#000}
+  .cite{background:none}
+  .btn{background:none;color:#000;border-color:#000}
+  a{color:#000;text-decoration:underline}
+  a[href^="http"]::after,a[href^="mailto:"]::after{content:" (" attr(href) ")";font-weight:400;font-size:.85em;color:#333}
+}
 </style>
 </head>
 <body>
