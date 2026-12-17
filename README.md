@@ -168,7 +168,11 @@ python3 -m http.server 8000
 
 ## Search
 
-The Archive section has a search box that filters issues live by volume, month, or year — driven entirely by the `data/issues.json` data, no extra setup needed.
+The Archive section has a search box that filters issues live by volume, month, year, or article title — driven entirely by the `data/issues.json` data, no extra setup needed. A match on an article title shows which one(s) matched under that issue ("Found in: ...").
+
+Article titles aren't hand-entered: `build-issues-index.js` extracts them automatically at deploy time from each issue's own "Articles in this issue" table of contents (every issue has one, in its first dozen or so pages), using `pdftotext` (poppler-utils — the same dependency `build-previews.js` already needs, now installed unconditionally in the deploy workflow rather than only when the previews cache misses). This is best-effort: real two-column magazine layouts occasionally garble a handful of titles out of dozens — an acceptable trade for not needing anyone to transcribe nine issues' worth of contents by hand. The same list is also shown as a "Contents" section on each issue's own page (`issues/<id>.html`), both for visitors and for search engines.
+
+If you'd rather set an issue's article list by hand (to fix a garbled title, or because extraction didn't find anything for it), add an `"articles": ["Title one", "Title two", ...]` array to its file under `data/issues/` — a hand-set list always wins over automatic extraction.
 
 ## Write for us
 

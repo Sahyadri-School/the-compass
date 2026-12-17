@@ -110,6 +110,10 @@ a{color:inherit}
 .home:hover{text-decoration:underline}
 h1{font-family:var(--serif);font-weight:700;font-size:clamp(2rem,6vw,2.8rem);line-height:1.05;margin:20px 0 4px}
 .date{font-family:var(--serif);font-style:italic;color:var(--sepia);font-size:1.3rem;margin:0 0 20px}
+h2{font-family:var(--serif);font-weight:700;font-size:1.3rem;margin:32px 0 10px}
+.contents{margin:0 0 20px;padding:0;list-style:none;font-size:.95rem;line-height:1.9;color:var(--ink-soft)}
+.contents li{padding-left:1.1em;text-indent:-1.1em}
+.contents li::before{content:"— "}
 .btn{
   display:inline-flex;align-items:center;gap:.6rem;min-height:3rem;padding:.75rem 1.5rem;
   border-radius:3px;border:1px solid var(--ink);background:var(--ink);color:var(--parchment);
@@ -149,6 +153,11 @@ footer a{text-decoration:underline}
   <p class="date">${esc(is.month)} ${is.year}</p>
   <p>Free to download and share with teachers and students, with attribution, published by the Community Mathematics Centre, Schools of the Krishnamurti Foundation India (KFI).</p>
   <a class="btn" href="${esc(fileHref(is))}">Download PDF${sizeNote}</a>
+
+  ${(is.articles && is.articles.length) ? `<h2>Contents</h2>
+  <ul class="contents">
+    ${is.articles.map(a => `<li>${esc(a)}</li>`).join("\n    ")}
+  </ul>` : ""}
 
   <div class="cite">
     <p id="citeText">${esc(citeText(is))}</p>

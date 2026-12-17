@@ -551,6 +551,7 @@ html.preview-open{overflow:hidden}
 .preview-nav:disabled{opacity:.3;cursor:default}
 .issue h4{margin:0;font-family:var(--serif);font-weight:700;font-size:1.45rem;line-height:1.1}
 .issue .date{margin:.15em 0 .8em;color:var(--ink-soft);font-size:.98rem}
+.issue .match{margin:0 0 .8em;font-size:.88rem;font-style:italic;color:var(--sepia)}
 /* Archive rows use a slightly smaller download button than the "current
    issue" card. It and the cover above are in rem, so they scale together
    fluidly with the root font-size set on html at the top of this
@@ -821,8 +822,8 @@ html.preview-open{overflow:hidden}
       <div class="archive-controls">
         <div class="archive-search">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <label class="sr-only" for="archiveSearch">Search issues by volume, month, or year</label>
-          <input type="search" id="archiveSearch" placeholder="Search by volume, month, or year…" autocomplete="off">
+          <label class="sr-only" for="archiveSearch">Search issues by volume, month, year, or article title</label>
+          <input type="search" id="archiveSearch" placeholder="Search by volume, month, year, or article title…" autocomplete="off">
         </div>
       </div>
 

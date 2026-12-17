@@ -165,17 +165,29 @@ function render(){
   renderArchive();
 }
 
+// Article titles are extracted from each issue's own table of contents at
+// build time (see extractArticles() in scripts/build-issues-index.js) — an
+// issue added before a deploy has run won't have them yet, which
+// `is.articles || []` handles the same way a missing `size` does.
+// Returns the matching article titles too (not just whether it matched),
+// so a hit on an article title — as opposed to volume/month/year — can
+// show the reader *why* that issue came up, rather than a silent match.
 function issueMatches(is, state){
-  if (state.query){
-    const hay = `volume ${is.id} ${is.month} ${is.year}`.toLowerCase();
-    if (!hay.includes(state.query.toLowerCase())) return false;
-  }
-  return true;
+  if (!state.query) return { matches: true, articles: [] };
+  const q = state.query.toLowerCase();
+  const basicMatch = `volume ${is.id} ${is.month} ${is.year}`.toLowerCase().includes(q);
+  const articles = (is.articles || []).filter(a => a.toLowerCase().includes(q));
+  return { matches: basicMatch || articles.length > 0, articles };
 }
 
 function renderArchive(){
   const rest = sortedIssues().slice(1);
-  const past = rest.filter(is => issueMatches(is, ARCHIVE_STATE));
+  const matchedArticles = new Map();   // issue id -> article titles that matched the search, for display below
+  const past = rest.filter(is => {
+    const m = issueMatches(is, ARCHIVE_STATE);
+    if (m.matches && m.articles.length) matchedArticles.set(is.id, m.articles);
+    return m.matches;
+  });
   const vols = [...new Set(past.map(i => i.volume))].sort((a,b) => b - a);
   const slot = document.getElementById("archiveSlot");
   const empty = document.getElementById("archiveEmpty");
@@ -202,6 +214,7 @@ function renderArchive(){
           <div>
             <h4>Volume ${esc(is.id)}</h4>
             <p class="date">${esc(is.month)} ${is.year}</p>
+            ${matchedArticles.has(is.id) ? `<p class="match">Found in: ${matchedArticles.get(is.id).map(a => `&ldquo;${esc(a)}&rdquo;`).join(", ")}</p>` : ""}
             ${dlMarkup(is, false)}
           </div>
         </li>`).join("")}
