@@ -26,10 +26,10 @@ compass.math.2024@gmail.com. This file is about editing the site's code.
   self-contained file independent of `index.html`.
 - **Change site design or behaviour** — the styling is in `index.html`'s
   `<style>` block; the page's logic is in `assets/main.js` (loaded with
-  `defer`, so it only starts after the three libraries just above it in
-  `index.html` have loaded). There's no build step, so changes take effect
-  as soon as they're pushed and the Actions workflow finishes (usually
-  under a minute).
+  `defer`, so it only starts after the library `<script>` tags just above
+  it in `index.html` have loaded). There's no build step, so changes take
+  effect as soon as they're pushed and the Actions workflow finishes
+  (usually under a minute).
 
 ## Before pushing
 

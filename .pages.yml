@@ -28,6 +28,13 @@
 # That's because this site is hosted at a GitHub Pages *project* URL
 # (…github.io/the-compass/) rather than at a domain root, so a leading-slash
 # path would resolve one level too high and 404. Keep it relative.
+#
+# FIELDS NOT SHOWN BELOW: `size`, `preview`, and `articles` aren't editable
+# through this form — they're computed at deploy time (file size from the
+# PDF itself; preview images via scripts/build-previews.js; article titles
+# via pdftotext in build-issues-index.js, from each issue's own table of
+# contents). A value hand-set in an issue's data/issues/<id>.json file for
+# any of these always wins over the computed one — see README.md.
 
 media:
   - name: issue-pdfs
