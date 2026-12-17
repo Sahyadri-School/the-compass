@@ -17,6 +17,13 @@
 <script>
   /* Bring back the dyslexia-friendly font before first paint if chosen last time. */
   try{ if (localStorage.getItem("compass-dyslexic") === "on") document.documentElement.classList.add("dyslexic"); }catch(e){}
+  /* Same, for the dark/light choice — see index.html for the matching
+     script and rationale. The inline theme script further down the page
+     still runs as normal, to wire up the toggle button. */
+  try{
+    var t = localStorage.getItem("compass-theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  }catch(e){}
 </script>
 <style>
 :root{

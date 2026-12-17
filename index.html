@@ -39,6 +39,15 @@
 <script>
   /* Bring back the dyslexia-friendly font before first paint if chosen last time. */
   try{ if (localStorage.getItem("compass-dyslexic") === "on") document.documentElement.classList.add("dyslexic"); }catch(e){}
+  /* Same, for the dark/light choice — without this, the theme only applies
+     once assets/main.js's deferred initTheme() runs, which is late enough
+     for a returning dark-mode visitor to see a flash of the light theme
+     first. initTheme() still runs as normal afterwards, to wire up the
+     toggle button and handle "system" / no stored choice. */
+  try{
+    var t = localStorage.getItem("compass-theme");
+    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  }catch(e){}
 </script>
 <style>
 /* =========================================================
