@@ -17,6 +17,9 @@
     var t = localStorage.getItem("compass-theme");
     if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
   }catch(e){}
+  /* Same for the dyslexia-friendly font choice — this page previously
+     ignored it entirely, same gap as the theme one above. */
+  try{ if (localStorage.getItem("compass-dyslexic") === "on") document.documentElement.classList.add("dyslexic"); }catch(e){}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,6 +42,15 @@
   @media (prefers-color-scheme:dark){
     :root:not([data-theme="light"]):not([data-theme="dark"]){--parchment:#1C140C;--sepia:#D0A165;--ink:#F1E4C8;--ink-soft:#C9B48C;--brass:#C99A5B}
   }
+  /* Dyslexia-friendly font (OpenDyslexic, SIL Open Font Licence — see
+     fonts/OpenDyslexic-LICENSE.txt), same as index.html. Previously only
+     the .dyslexic class was ever applied here (by the script above) with
+     nothing to respond to it — this page never switched font at all. */
+  @font-face{font-family:"OpenDyslexic";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/opendyslexic-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:"OpenDyslexic";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/opendyslexic-latin-400-italic.woff2) format("woff2")}
+  @font-face{font-family:"OpenDyslexic";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/opendyslexic-latin-700-normal.woff2) format("woff2")}
+  @font-face{font-family:"OpenDyslexic";font-style:italic;font-weight:700;font-display:swap;src:url(fonts/opendyslexic-latin-700-italic.woff2) format("woff2")}
+  :root.dyslexic{--serif:"OpenDyslexic",Verdana,sans-serif;--sans:"OpenDyslexic",Verdana,sans-serif}
   *{box-sizing:border-box}
   body{
     margin:0;min-height:100vh;min-height:100svh;

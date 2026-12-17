@@ -70,6 +70,9 @@ function page(is){
     var t = localStorage.getItem("compass-theme");
     if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
   }catch(e){}
+  /* Same for the dyslexia-friendly font choice — this page previously
+     ignored it entirely, same gap as the theme one above. */
+  try{ if (localStorage.getItem("compass-dyslexic") === "on") document.documentElement.classList.add("dyslexic"); }catch(e){}
 </script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="The Compass">
@@ -92,6 +95,13 @@ ${image ? `<meta property="og:image" content="${esc(image)}">\n<meta name="twitt
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]):not([data-theme="dark"]){--parchment:#1C140C;--ink:#F1E4C8;--ink-soft:#C9B48C;--sepia:#D0A165;--brass:#C99A5B;--card-border:rgba(201,180,140,.3)}
 }
+/* Dyslexia-friendly font (OpenDyslexic), same as index.html — paths are
+   one level up from here (issues/<id>.html, not the site root). */
+@font-face{font-family:"OpenDyslexic";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/opendyslexic-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"OpenDyslexic";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/opendyslexic-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"OpenDyslexic";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/opendyslexic-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"OpenDyslexic";font-style:italic;font-weight:700;font-display:swap;src:url(../fonts/opendyslexic-latin-700-italic.woff2) format("woff2")}
+:root.dyslexic{--serif:"OpenDyslexic",Verdana,sans-serif;--sans:"OpenDyslexic",Verdana,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-family:var(--sans);line-height:1.65;color:var(--ink);background:var(--parchment);padding:24px}
 .wrap{max-width:38rem;margin:0 auto}
@@ -179,9 +189,15 @@ function indexPage(issues){
     var t = localStorage.getItem("compass-theme");
     if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
   }catch(e){}
+  try{ if (localStorage.getItem("compass-dyslexic") === "on") document.documentElement.classList.add("dyslexic"); }catch(e){}
 </script>
 <style>
+  @font-face{font-family:"OpenDyslexic";font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/opendyslexic-latin-400-normal.woff2) format("woff2")}
+  @font-face{font-family:"OpenDyslexic";font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/opendyslexic-latin-400-italic.woff2) format("woff2")}
+  @font-face{font-family:"OpenDyslexic";font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/opendyslexic-latin-700-normal.woff2) format("woff2")}
+  @font-face{font-family:"OpenDyslexic";font-style:italic;font-weight:700;font-display:swap;src:url(../fonts/opendyslexic-latin-700-italic.woff2) format("woff2")}
   body{font-family:"Source Sans 3",system-ui,sans-serif;max-width:38rem;margin:40px auto;padding:0 24px;line-height:1.7;color:#3A2513;background:#F3E7CD}
+  :root.dyslexic body{font-family:"OpenDyslexic",Verdana,sans-serif}
   :root[data-theme="dark"] body{color:#F1E4C8;background:#1C140C}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]) body{color:#F1E4C8;background:#1C140C}}
   a{color:inherit}
